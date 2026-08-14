@@ -40,29 +40,34 @@
     <p>This panel reads your live device connection directly.</p>
 
     <div class="card">
-        <div>🔍 Detecting Your IP...</div>
-        <div id="ip-display" class="ip-text">Loading...</div>
-        <div id="location-display">Fetching location info...</div>
+        <div>🔍 Connection Status:</div>
+        <div id="ip-display" class="ip-text">Analyzing Node...</div>
+        <div id="location-display">Gathering routing parameters...</div>
     </div>
 
     <div class="footer">🤖 Built by sirV</div>
 
     <script>
-        // Initialize Telegram Web App variables
+        // Initialize Telegram Web App context variables
         window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand(); // Opens it to full height
+        window.Telegram.WebApp.expand(); // Opens it to full structural height
 
-        // Fetch user's client-side IP
-        fetch('https://ipapi.co')
+        // Fetch user's client-side network details directly using an open JSON endpoint
+        fetch('https://ip-api.com')
             .then(response => response.json())
             .then(data => {
-                document.getElementById('ip-display').innerText = data.ip;
-                document.getElementById('location-display').innerHTML = 
-                    `📍 <b>Location:</b> ${data.city}, ${data.country_name}<br>` +
-                    `🏢 <b>ISP:</b> ${data.org}`;
+                if(data.status === "success") {
+                    document.getElementById('ip-display').innerText = data.query;
+                    document.getElementById('location-display').innerHTML = 
+                        `📍 <b>Location:</b> ${data.city}, ${data.country}<br>` +
+                        `🏢 <b>ISP:</b> ${data.isp}`;
+                } else {
+                    document.getElementById('ip-display').innerText = "Failed to parse";
+                    document.getElementById('location-display').innerText = "Unable to process geographical location data.";
+                }
             })
             .catch(error => {
-                document.getElementById('ip-display').innerText = "Failed to load";
+                document.getElementById('ip-display').innerText = "Error Loading";
                 document.getElementById('location-display').innerText = "Could not parse your device IP.";
             });
     </script>
