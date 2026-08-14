@@ -52,15 +52,15 @@
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand(); // Opens it to full structural height
 
-        // Fetch user's client-side network details directly using an open JSON endpoint
-        fetch('https://ip-api.com')
+        // Fetch user's client-side network details via a secure HTTPS API endpoint
+        fetch('https://ipwho.is')
             .then(response => response.json())
             .then(data => {
-                if(data.status === "success") {
-                    document.getElementById('ip-display').innerText = data.query;
+                if(data.success === true) {
+                    document.getElementById('ip-display').innerText = data.ip;
                     document.getElementById('location-display').innerHTML = 
                         `📍 <b>Location:</b> ${data.city}, ${data.country}<br>` +
-                        `🏢 <b>ISP:</b> ${data.isp}`;
+                        `🏢 <b>ISP:</b> ${data.connection.isp}`;
                 } else {
                     document.getElementById('ip-display').innerText = "Failed to parse";
                     document.getElementById('location-display').innerText = "Unable to process geographical location data.";
@@ -68,7 +68,8 @@
             })
             .catch(error => {
                 document.getElementById('ip-display').innerText = "Error Loading";
-                document.getElementById('location-display').innerText = "Could not parse your device IP.";
+                document.getElementById('location-display').innerText = "Could not parse your device IP due to security blocks.";
+                console.error(error);
             });
     </script>
 </body>
