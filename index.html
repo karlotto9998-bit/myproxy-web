@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myproxy - Client IP Checker</title>
+    <!-- Include the official Telegram Web App Script -->
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background-color: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .ip-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--tg-theme-button-color, #2481cc);
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <h2>Your Connection Profile</h2>
+    <p>This panel reads your live device connection directly.</p>
+
+    <div class="card">
+        <div>🔍 Detecting Your IP...</div>
+        <div id="ip-display" class="ip-text">Loading...</div>
+        <div id="location-display">Fetching location info...</div>
+    </div>
+
+    <div class="footer">🤖 Built by sirV</div>
+
+    <script>
+        // Initialize Telegram Web App variables
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand(); // Opens it to full height
+
+        // Fetch user's client-side IP
+        fetch('https://ipapi.co')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip-display').innerText = data.ip;
+                document.getElementById('location-display').innerHTML = 
+                    `📍 <b>Location:</b> ${data.city}, ${data.country_name}<br>` +
+                    `🏢 <b>ISP:</b> ${data.org}`;
+            })
+            .catch(error => {
+                document.getElementById('ip-display').innerText = "Failed to load";
+                document.getElementById('location-display').innerText = "Could not parse your device IP.";
+            });
+    </script>
+</body>
+</html>
